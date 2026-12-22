@@ -32,7 +32,7 @@ Add the following to your client's MCP configuration:
       "args": ["-m", "selenium_mcp_server"],
       "env": {
         "SELENIUM_BROWSER": "firefox",
-        "SELENIUM_HEADLESS": "true"
+        "SELENIUM_HEADLESS": "false"
       }
     }
   }
@@ -55,8 +55,8 @@ Restart your MCP client after saving the configuration. The server communicates
 over standard input/output and starts Firefox when the first browser tool is
 called.
 
-Firefox runs headlessly in this example. Set `SELENIUM_HEADLESS` to `false` to
-show the browser window. Selenium Manager may need network access to obtain
+Firefox shows a browser window in this example. Set `SELENIUM_HEADLESS` to
+`true` to run without one. Selenium Manager may need network access to obtain
 GeckoDriver on first use; you can also use a compatible `geckodriver` on your
 `PATH`.
 

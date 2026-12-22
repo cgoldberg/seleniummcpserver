@@ -91,7 +91,7 @@ python -m pip install seleniummcpservercommunity</code></pre>
       "args": ["-m", "selenium_mcp_server"],
       "env": {
         "SELENIUM_BROWSER": "firefox",
-        "SELENIUM_HEADLESS": "true"
+        "SELENIUM_HEADLESS": "false"
       }
     }
   }
@@ -114,9 +114,9 @@ python -m pip install seleniummcpservercommunity</code></pre>
           is called.
         </p>
         <p>
-          Firefox runs headlessly in this example. Set
-          <code>SELENIUM_HEADLESS</code> to <code>false</code> to show the
-          window. Selenium Manager may need network access to obtain
+          Firefox shows a browser window in this example. Set
+          <code>SELENIUM_HEADLESS</code> to <code>true</code> to run without
+          one. Selenium Manager may need network access to obtain
           GeckoDriver on first use; you can also use a compatible
           <code>geckodriver</code> on your <code>PATH</code>.
         </p>

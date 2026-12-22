@@ -19,6 +19,15 @@ For a step-by-step Claude Desktop setup, see the
 
 ## Install and run
 
+After the package is published to PyPI, install and launch it with:
+
+```sh
+python -m pip install seleniummcpserver
+selenium-mcp-server
+```
+
+To run from a source checkout instead:
+
 ```sh
 python -m venv .venv
 source .venv/bin/activate
@@ -27,8 +36,9 @@ python -m selenium_mcp_server
 ```
 
 The server communicates over standard input/output using MCP stdio transport.
-Configure your MCP client to launch `python -m selenium_mcp_server` from this
-repository's directory. The browser starts on the first browser tool call.
+Configure your MCP client to launch `selenium-mcp-server` (or
+`python -m selenium_mcp_server`). The browser starts on the first browser tool
+call.
 
 Set `SELENIUM_HEADLESS=false` to show the browser window. Headless mode is enabled
 by default for Chrome, Firefox, and Edge. Safari does not support headless mode.
@@ -140,3 +150,12 @@ sensitive page text and form values.
 ```sh
 python -m unittest discover -s tests
 ```
+
+## Publishing
+
+PyPI publishing runs when a GitHub Release is published. Before the first
+release, configure a PyPI Trusted Publisher for the `seleniummcpserver` project
+with owner `rpallavisharma`, repository `seleniummcpserver`, workflow
+`.github/workflows/publish.yml`, and environment `pypi`. If the project does not
+exist yet, create a pending publisher in PyPI. Bump the version in
+`pyproject.toml` to match the release tag before publishing it.

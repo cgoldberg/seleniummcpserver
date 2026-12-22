@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seleniummcpserver"
+version = "1.0.3"
+description = "A Selenium-backed Model Context Protocol server"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "mcp==2.3.0",
+    "selenium==4.55.0",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+]
+
+[project.urls]
+Homepage = "https://rpallavisharma.github.io/seleniummcpserver/"
+Repository = "https://github.com/rpallavisharma/seleniummcpserver"
+Issues = "https://github.com/rpallavisharma/seleniummcpserver/issues"
+
+[project.scripts]
+selenium-mcp-server = "selenium_mcp_server.server:main"
+
+[tool.setuptools.packages.find]
+include = ["selenium_mcp_server*"]

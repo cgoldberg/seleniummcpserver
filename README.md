@@ -22,7 +22,7 @@ For a step-by-step Claude Desktop setup, see the
 After the package is published to PyPI, install and launch it with:
 
 ```sh
-python -m pip install seleniummcpserver
+python -m pip install seleniummcpservercommunity
 selenium-mcp-server
 ```
 
@@ -154,8 +154,8 @@ python -m unittest discover -s tests
 ## Publishing
 
 PyPI publishing runs when a GitHub Release is published. Before the first
-release, configure a PyPI Trusted Publisher for the `seleniummcpserver` project
+release, configure a PyPI Trusted Publisher for the `seleniummcpservercommunity` project
 with owner `rpallavisharma`, repository `seleniummcpserver`, workflow
-`.github/workflows/publish.yml`, and environment `pypi`. If the project does not
+`publish.yml`, and environment `pypi`. If the project does not
 exist yet, create a pending publisher in PyPI. Bump the version in
 `pyproject.toml` to match the release tag before publishing it.

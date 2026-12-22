@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "seleniummcpserver"
+name = "seleniummcpservercommunity"
 version = "1.0.3"
 description = "A Selenium-backed Model Context Protocol server"
 readme = "README.md"

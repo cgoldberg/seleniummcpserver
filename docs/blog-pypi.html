@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f9">
+    <meta name="description" content="Install the Selenium MCP Server Python package and connect an MCP client to Firefox.">
+    <title>Selenium MCP Server: Now Available on PyPI</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17212b;
+        --muted: #64717e;
+        --line: #e2e7eb;
+        --canvas: #f6f7f9;
+        --blue: #1769aa;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        text-rendering: optimizeLegibility;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; color: var(--ink); background: var(--canvas); line-height: 1.7; }
+      a { color: var(--blue); }
+      a:hover { color: #0c4d83; }
+      .topbar {
+        position: sticky; z-index: 2; top: 0; display: flex; align-items: center; justify-content: space-between;
+        min-height: 64px; padding: 0 max(24px, calc((100vw - 1100px) / 2));
+        border-bottom: 1px solid var(--line); background: rgb(255 255 255 / 94%); backdrop-filter: blur(12px);
+      }
+      .brand { color: var(--ink); font-size: 15px; font-weight: 750; letter-spacing: -0.02em; text-decoration: none; }
+      .top-link { font-size: 14px; font-weight: 650; text-decoration: none; }
+      main { width: min(900px, 100%); margin: 0 auto; padding: 70px 24px 96px; }
+      .eyebrow { margin: 0 0 16px; color: var(--blue); font-size: 12px; font-weight: 750; letter-spacing: 0.11em; text-transform: uppercase; }
+      h1, h2 { line-height: 1.2; }
+      h1 { max-width: 760px; margin: 0; font-size: clamp(38px, 5vw, 58px); letter-spacing: -0.055em; }
+      .intro { max-width: 760px; margin: 20px 0 0; color: #526170; font-size: 18px; }
+      .article { max-width: 760px; margin: 56px auto 0; }
+      .article h2 { margin: 48px 0 12px; font-size: 28px; letter-spacing: -0.035em; }
+      .article p { margin: 0 0 16px; color: #465361; }
+      code { padding: 2px 5px; border-radius: 4px; color: #234f72; background: #eaf0f5; font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      pre { overflow-x: auto; margin: 18px 0; padding: 20px; border-radius: 10px; color: #e9f0f7; background: #17212b; font: 13px/1.8 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      pre code { padding: 0; color: inherit; background: transparent; }
+      footer { max-width: 760px; margin: 64px auto 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+      @media (max-width: 560px) {
+        .topbar { min-height: 56px; padding: 0 18px; }
+        main { padding: 36px 18px 64px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">Selenium MCP Server</a>
+      <a class="top-link" href="index.html#blog">← Back to blog</a>
+    </header>
+
+    <main>
+      <header>
+        <p class="eyebrow">Selenium MCP Server · Blog</p>
+        <h1>Selenium MCP Server: Now Available on PyPI</h1>
+        <p class="intro">
+          The Selenium MCP Server Python package lets an MCP client control a
+          browser using Selenium. It is now available on
+          <a href="https://pypi.org/project/seleniummcpservercommunity/">PyPI</a>.
+        </p>
+      </header>
+
+      <article class="article">
+        <p>
+          The server supports Chrome, Firefox, Edge, and Safari. This example
+          uses Firefox.
+        </p>
+
+        <h2>1. Install the package</h2>
+        <p>
+          Install Python 3.10 or later and Firefox. Create a virtual environment
+          and install the package:
+        </p>
+        <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install seleniummcpservercommunity</code></pre>
+        <p>
+          On Windows, use <code>python -m venv .venv</code> and activate it
+          with <code>.venv\Scripts\activate</code> instead.
+        </p>
+
+        <h2>2. Configure your MCP client</h2>
+        <p>Add the following to your client's MCP configuration:</p>
+        <pre><code>{
+  "mcpServers": {
+    "selenium": {
+      "command": "/absolute/path/to/venv/bin/python",
+      "args": ["-m", "selenium_mcp_server"],
+      "env": {
+        "SELENIUM_BROWSER": "firefox",
+        "SELENIUM_HEADLESS": "true"
+      }
+    }
+  }
+}</code></pre>
+        <p>
+          The path above is a placeholder, not a command you can use as-is.
+          With the virtual environment activated, run this command and copy
+          its output into the <code>command</code> field:
+        </p>
+        <pre><code>python -c "import sys; print(sys.executable)"</code></pre>
+        <p>
+          On Windows, escape each backslash as <code>\\</code> in JSON. In
+          Claude Desktop, open <strong>Settings &gt; Developer &gt; Edit Config</strong>
+          and add the <code>selenium</code> entry inside the existing
+          <code>mcpServers</code> object.
+        </p>
+        <p>
+          Restart your MCP client after saving. The server communicates over
+          standard input/output and starts Firefox when the first browser tool
+          is called.
+        </p>
+        <p>
+          Firefox runs headlessly in this example. Set
+          <code>SELENIUM_HEADLESS</code> to <code>false</code> to show the
+          window. Selenium Manager may need network access to obtain
+          GeckoDriver on first use; you can also use a compatible
+          <code>geckodriver</code> on your <code>PATH</code>.
+        </p>
+        <p>
+          To use another browser, change <code>SELENIUM_BROWSER</code> to
+          <code>chrome</code>, <code>edge</code>, or <code>safari</code> and
+          install that browser. Safari requires macOS and does not support
+          headless mode.
+        </p>
+
+        <h2>3. Try it</h2>
+        <p>
+          Try asking your MCP client: <strong>Open
+          <a href="https://www.selenium.dev/">https://www.selenium.dev</a>,
+          report the page title, and close the browser.</strong>
+        </p>
+        <p>
+          Explore the project on
+          <a href="https://github.com/rpallavisharma/seleniummcpserver">GitHub</a>.
+        </p>
+        <p>
+          Continuing the long-held tradition of Selenium people... here's the
+          release of <code>seleniummcpservercommunity</code> for the Selenium
+          community on Christmas!
+        </p>
+      </article>
+
+      <footer>
+        Selenium MCP Server · <a href="index.html">Documentation home</a> ·
+        <a href="https://github.com/rpallavisharma/seleniummcpserver">Source on GitHub</a>
+      </footer>
+    </main>
+  </body>
+</html>

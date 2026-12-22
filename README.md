@@ -8,6 +8,9 @@ Browse the [documentation website](https://rpallavisharma.github.io/seleniummcps
 For a step-by-step Claude Desktop setup, see the
 [Claude Desktop tutorial](docs/claude-desktop.md).
 
+Read the [Selenium MCP Server introduction](docs/blog-pypi.md) for a guide to
+the PyPI package.
+
 ## Requirements
 
 - Python 3.10 or later

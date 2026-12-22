@@ -23,8 +23,8 @@ git clone https://github.com/rpallavisharma/seleniummcpserver.git
 cd seleniummcpserver
 ```
 
-If you already downloaded the repository, use `cd` to move into the folder that
-contains `requirements.txt` and the `selenium_mcp_server` directory.
+If you already downloaded the repository, use `cd` to move into the project root
+folder that contains the `selenium_mcp_server` directory.
 
 ## 2. Create an environment and install dependencies
 
@@ -41,7 +41,7 @@ from the repository directory, run:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -e .
 ```
 
 Keep the virtual environment in the repository. Claude will use its Python
@@ -55,8 +55,8 @@ In the same Terminal window, run:
 pwd
 ```
 
-Copy the printed path. It should be the directory containing both
-`requirements.txt` and `selenium_mcp_server/`. For example:
+Copy the printed path. It should be the directory containing `selenium_mcp_server/`.
+For example:
 
 ```text
 /Users/yourname/Documents/seleniummcpserver

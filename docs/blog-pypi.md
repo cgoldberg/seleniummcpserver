@@ -69,6 +69,8 @@ headless mode.
 Try asking your MCP client: **Open https://www.selenium.dev, report the page
 title, and close the browser.**
 
+![Claude Desktop using the Selenium integration to open selenium.dev in Firefox and select the Python code example.](selenium-claude-firefox.png)
+
 Explore the project on [GitHub](https://github.com/rpallavisharma/seleniummcpserver).
 
 Continuing the long-held tradition of Selenium people... here's the release of

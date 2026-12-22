@@ -39,6 +39,9 @@
       code { padding: 2px 5px; border-radius: 4px; color: #234f72; background: #eaf0f5; font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
       pre { overflow-x: auto; margin: 18px 0; padding: 20px; border-radius: 10px; color: #e9f0f7; background: #17212b; font: 13px/1.8 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
       pre code { padding: 0; color: inherit; background: transparent; }
+      figure { margin: 28px 0; }
+      figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+      figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
       footer { max-width: 760px; margin: 64px auto 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
       @media (max-width: 560px) {
         .topbar { min-height: 56px; padding: 0 18px; }
@@ -133,6 +136,10 @@ python -m pip install seleniummcpservercommunity</code></pre>
           <a href="https://www.selenium.dev/">https://www.selenium.dev</a>,
           report the page title, and close the browser.</strong>
         </p>
+        <figure>
+          <img src="selenium-claude-firefox.png" alt="Claude Desktop using the Selenium integration to open selenium.dev in Firefox and select the Python code example.">
+          <figcaption>Claude Desktop controlling Firefox with Selenium MCP Server.</figcaption>
+        </figure>
         <p>
           Explore the project on
           <a href="https://github.com/rpallavisharma/seleniummcpserver">GitHub</a>.

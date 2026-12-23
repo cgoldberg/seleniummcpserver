@@ -73,8 +73,8 @@
       <pre><code>git clone https://github.com/rpallavisharma/seleniummcpserver.git
 cd seleniummcpserver</code></pre>
       <p>
-        If you already downloaded the repository, use <code>cd</code> to move into the folder that
-        contains <code>requirements.txt</code> and the <code>selenium_mcp_server</code> directory.
+        If you already downloaded the repository, use <code>cd</code> to move into the project
+        root folder that contains the <code>selenium_mcp_server</code> directory.
       </p>
 
       <h2>2. Create an environment and install dependencies</h2>
@@ -84,14 +84,14 @@ cd seleniummcpserver</code></pre>
       <pre><code>python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt</code></pre>
+python -m pip install -e .</code></pre>
       <p>Keep the virtual environment in the repository. Claude will use its Python executable in the next step.</p>
 
       <h2>3. Copy the full repository path</h2>
       <pre><code>pwd</code></pre>
       <p>
-        Copy the printed path. It should be the directory containing both <code>requirements.txt</code>
-        and <code>selenium_mcp_server/</code>, for example <code>/Users/yourname/Documents/seleniummcpserver</code>.
+        Copy the printed path. It should be the directory containing <code>selenium_mcp_server/</code>, for example
+        <code>/Users/yourname/Documents/seleniummcpserver</code>.
       </p>
 
       <h2>4. Configure Claude Desktop</h2>
